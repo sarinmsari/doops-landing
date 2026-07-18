@@ -1,0 +1,533 @@
+---
+// src/pages/index.astro
+import Layout from "../layouts/Layout.astro";
+
+// Products database
+const products = [
+  {
+    id: "penqwin-saas",
+    type: "saas",
+    typeName: "SaaS Platform",
+    badgeClass: "badge-purple",
+    logo: "/products/Penqwin.png",
+    title: "Penqwin",
+    description:
+      "Autonomous engineering documentation and Pull Request summaries. Keep technical docs and codebase fully synchronized without manual work.",
+    actionText: "Visit Website",
+    actionLink: "https://www.penqwin.com",
+    docsLink: "https://www.penqwin.com",
+  },
+  {
+    id: "talkscribe",
+    type: "extension",
+    typeName: "Chrome Extension",
+    badgeClass: "badge-blue",
+    logo: "/products/TalkScribe.png",
+    title: "TalkScribe: Dictate Anywhere",
+    description:
+      "Dictate anywhere with TalkScribe. Instantly transcribe speech to text across any text input or editor text-area on the web.",
+    actionText: "Add to Chrome",
+    actionLink:
+      "https://chromewebstore.google.com/detail/talkscribe-dictate-anywhe/kkcaolnljenbpjimjlbihdjmpobpoipg",
+    docsLink:
+      "https://chromewebstore.google.com/detail/talkscribe-dictate-anywhe/kkcaolnljenbpjimjlbihdjmpobpoipg",
+  },
+  {
+    id: "quicksnap",
+    type: "extension",
+    typeName: "Chrome Extension",
+    badgeClass: "badge-blue",
+    logo: "/products/QuickSnap.png",
+    title: "QuickSnap: Screen Capture",
+    description:
+      "Capture, annotate, and share custom screen selections instantly. Highlight lines, crop viewports, and copy screenshots directly to clipboard.",
+    actionText: "Add to Chrome",
+    actionLink:
+      "https://chromewebstore.google.com/detail/quicksnap/ehkoalodindhpfionfdcnhmbfkamngjo",
+    docsLink:
+      "https://chromewebstore.google.com/detail/quicksnap/ehkoalodindhpfionfdcnhmbfkamngjo/doops",
+  },
+  {
+    id: "today-saas",
+    type: "saas",
+    typeName: "SaaS Platform",
+    badgeClass: "badge-purple",
+    logo: "/products/Daily Astrology.png",
+    title: "Daily Astrology",
+    description:
+      "Unlock ancient Vedic wisdom with modern AI. Get your personalized daily Nakshatra reading, planetary transits, and cosmic guidance tailored to your birth star.",
+    actionText: "Visit Website",
+    actionLink: "https://today.doops.site",
+    docsLink: "https://today.doops.site",
+  },
+  {
+    id: "tooly",
+    type: "extension",
+    typeName: "Chrome Extension",
+    badgeClass: "badge-blue",
+    logo: "/products/Tooly.png",
+    title: "Tooly: All-in-One Utility Box",
+    description:
+      "The ultimate developer toolbox. Instant JSON formatting, color code conversion, unit calculation, and string utilities in one lightweight click.",
+    actionText: "Add to Chrome",
+    actionLink:
+      "https://chromewebstore.google.com/detail/tooly-the-all-in-one-util/dboafaffgmijbanpaliddcipcpkcbcpg",
+    docsLink:
+      "https://chromewebstore.google.com/detail/tooly-the-all-in-one-util/dboafaffgmijbanpaliddcipcpkcbcpg",
+  },
+  {
+    id: "penqwin-ext",
+    type: "extension",
+    typeName: "Chrome Extension",
+    badgeClass: "badge-blue",
+    logo: "/products/Penqwin.png",
+    title: "Penqwin Documentation Sync",
+    description:
+      "Bootstrap technical documentation from codebase in one click. Penqwin analyzes code changes and keeps documentation updated.",
+    actionText: "Add to Chrome",
+    actionLink:
+      "https://chromewebstore.google.com/detail/penqwin-autonomous-engine/aoledhaebebijfljkcjcbdfjkbciekcm",
+    docsLink: "https://www.penqwin.com",
+  },
+  {
+    id: "mirra",
+    type: "extension",
+    typeName: "Chrome Extension",
+    badgeClass: "badge-blue",
+    logo: "/products/Mirra.png",
+    title: "Mirra: The Quick Mirror",
+    description:
+      "A simple one-click camera mirror in your browser for quick self-view. Ideal for styling or checking camera alignment.",
+    actionText: "Add to Chrome",
+    actionLink:
+      "https://chromewebstore.google.com/detail/mirra-the-quick-mirror/emojgnjbagiobjlemfhfhafgcohamipp",
+    docsLink:
+      "https://chromewebstore.google.com/detail/mirra-the-quick-mirror/emojgnjbagiobjlemfhfhafgcohamipp",
+  },
+  {
+    id: "tabflow",
+    type: "extension",
+    typeName: "Chrome Extension",
+    badgeClass: "badge-blue",
+    logo: "/products/Tabflow.png",
+    title: "Tabflow: Tab Workspace Organizer",
+    description:
+      "Organize open tabs into lists, search pages, and hibernate inactive browser tabs automatically to reduce high memory usage.",
+    actionText: "Add to Chrome",
+    actionLink:
+      "https://chromewebstore.google.com/detail/tabflow-auto-tab-grouping/macdglfdmhbbedmdaeejkdpbgecfpjhc",
+    docsLink:
+      "https://chromewebstore.google.com/detail/tabflow-auto-tab-grouping/macdglfdmhbbedmdaeejkdpbgecfpjhc",
+  },
+];
+---
+
+<Layout title="Doops | Extensions & SaaS Utilities">
+  <!-- Minimalist Header -->
+  <header class="main-header">
+    <div class="container header-container">
+      <a href="#" class="logo">
+        <picture>
+          <source media="(max-width: 640px)" srcset="/Doops.png" />
+          <img src="/doops-full.png" alt="Doops logo" class="brand-logo-img" />
+        </picture>
+      </a>
+
+      <!-- Navigation Wrapper -->
+      <div class="nav-wrapper">
+        <!-- Interactive Filter Controls -->
+        <div class="filter-controls">
+          <button class="filter-btn active" data-filter="all" id="filter-btn-all"
+            >All Products</button
+          >
+          <button class="filter-btn" data-filter="extension" id="filter-btn-extension">Extensions</button>
+          <button class="filter-btn" data-filter="saas" id="filter-btn-saas">SaaS</button>
+        </div>
+        <a href="/maker" class="nav-link-btn" id="nav-link-maker">Maker</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Typographical Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-container">
+        <h1 class="hero-title">
+          Tools built to <br />
+          <span class="highlight-text">simplify the web.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Discover lightweight Chrome extensions and secure SaaS utilities
+          engineered under the Doops ecosystem. Zero bloat, instant setup, built
+          for builders.
+        </p>
+      </div>
+    </section>
+
+    <section class="directory-section">
+      <div class="container">
+        <h2 class="sr-only">Product Showcase Directory</h2>
+        <div class="directory-grid" id="product-grid">
+          {
+            products.map((prod) => (
+              <div
+                class="product-card"
+                data-category={prod.type}
+                id={`card-${prod.id}`}
+              >
+                <div class="card-top">
+                  <div class="icon-wrapper">
+                    <img
+                      src={prod.logo}
+                      alt={`${prod.title} logo`}
+                      class="product-logo-img"
+                    />
+                  </div>
+                  <span class="type-badge">{prod.typeName}</span>
+                </div>
+                <div class="card-content">
+                  <h3 class="product-title">{prod.title}</h3>
+                  <p class="product-description">{prod.description}</p>
+                </div>
+                <div class="card-footer">
+                  <a href={prod.actionLink} class="btn btn-primary btn-sm">
+                    {prod.actionText}
+                  </a>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Minimalist Footer -->
+  <footer class="main-footer">
+    <div class="container footer-container">
+      <p class="copyright">© 2026 Doops Tech. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="mailto:doopstech@gmail.com" class="footer-link">Support</a>
+      </div>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  /* Header */
+  .main-header {
+    border-bottom: 1px solid var(--border-color);
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4rem;
+  }
+
+  .nav-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .nav-link-btn {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+    padding: 0.35rem 0.5rem;
+  }
+
+  .nav-link-btn:hover {
+    color: var(--text-primary);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+
+  .logo-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--text-primary);
+    border-radius: 50%;
+  }
+
+  /* Filters */
+  .filter-controls {
+    display: flex;
+    gap: 0.5rem;
+    background-color: var(--bg-secondary);
+    padding: 0.25rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+  }
+
+  .filter-btn {
+    background: none;
+    border: none;
+    padding: 0.35rem 0.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .filter-btn:hover {
+    color: var(--text-primary);
+  }
+
+  .filter-btn.active {
+    background-color: #ffffff;
+    color: var(--text-primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Hero Section */
+  .hero-section {
+    padding: 5rem 0 3.5rem 0;
+  }
+
+  .hero-container {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: 2.75rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .hero-title {
+      font-size: 3.5rem;
+    }
+  }
+
+  .highlight-text {
+    color: var(--primary);
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  /* Directory Section */
+  .directory-section {
+    padding-bottom: 6rem;
+  }
+
+  .directory-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    transition: opacity var(--transition-normal);
+  }
+
+  @media (min-width: 640px) {
+    .directory-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 992px) {
+    .directory-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Product Card */
+  .product-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: opacity var(--transition-normal);
+    opacity: 1;
+    height: 100%;
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.01),
+      0 8px 24px rgba(0, 0, 0, 0.015);
+  }
+
+  .product-card.hidden {
+    display: none;
+    opacity: 0;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+  }
+
+  .brand-logo-img {
+    height: 24px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  /* Icon classes matching background accents */
+  .icon-wrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color);
+    background-color: #fafafa;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .product-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .type-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .card-content {
+    text-align: left;
+    margin-bottom: 2rem;
+    flex-grow: 1;
+  }
+
+  .product-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.65rem;
+    letter-spacing: -0.02em;
+  }
+
+  .product-description {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .card-footer {
+    display: flex;
+    width: 100%;
+  }
+
+  .card-footer .btn-sm {
+    width: 100%;
+    padding: 0.6rem;
+    font-size: 0.825rem;
+    font-weight: 600;
+    border-radius: 8px;
+    letter-spacing: 0.01em;
+    flex: 1;
+  }
+
+  /* Footer */
+  .main-footer {
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+    padding: 2rem 0;
+  }
+
+  .footer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .footer-container {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+
+  .copyright {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .footer-link {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+  }
+
+  .footer-link:hover {
+    color: var(--text-primary);
+  }
+</style>
+
+<script>
+  // Filter button interactive logic
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const cards = document.querySelectorAll(".product-card");
+  const grid = document.getElementById("product-grid");
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      // Toggle active states
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const filterVal = btn.getAttribute("data-filter");
+
+      // Fade out grid momentarily
+      if (grid) grid.style.opacity = "0.4";
+
+      setTimeout(() => {
+        cards.forEach((card) => {
+          const cardCat = card.getAttribute("data-category");
+          if (filterVal === "all" || cardCat === filterVal) {
+            card.classList.remove("hidden");
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+
+        // Fade grid back in
+        if (grid) grid.style.opacity = "1";
+      }, 150);
+    });
+  });
+</script>

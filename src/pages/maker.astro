@@ -1,0 +1,379 @@
+---
+// src/pages/maker.astro
+import Layout from "../layouts/Layout.astro";
+
+const buyMeACoffeeUrl = "https://www.buymeacoffee.com/sarin"; // Replace with your actual BMC link
+---
+
+<Layout title="Doops | About the Maker">
+  <!-- Minimalist Header -->
+  <header class="main-header">
+    <div class="container header-container">
+      <a href="/" class="logo">
+        <picture>
+          <source media="(max-width: 640px)" srcset="/Doops.png" />
+          <img src="/doops-full.png" alt="Doops logo" class="brand-logo-img" />
+        </picture>
+      </a>
+
+      <!-- Back to Home Link -->
+      <a href="/" class="nav-link-btn">← Back to Home</a>
+    </div>
+  </header>
+
+  <main class="maker-main container">
+    <!-- Bio Section -->
+    <section class="profile-section">
+      <img src="/Maker.png" alt="Sarin M" class="profile-avatar-img" />
+      <h1 class="maker-name">Sarin M</h1>
+      <p class="maker-title">Product Engineer</p>
+      <p class="maker-bio">
+        I design and build lightweight utility tools, developer utilities, and
+        privacy-first web integrations. Under the <strong>Doops</strong> brand, I
+        focus on crafting clean applications that simplify web workflows and optimize
+        daily productivity.
+      </p>
+
+      <!-- Buy Me a Coffee Button -->
+      <div class="coffee-wrapper">
+        <a
+          href={buyMeACoffeeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary coffee-btn"
+        >
+          <span class="coffee-icon">☕</span>
+          <span>Buy me a coffee</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="portfolios-section">
+      <h2 class="sr-only">Personal Subdomains Directory</h2>
+      <div class="portfolio-grid">
+        <!-- Subdomain 1: Portfolio -->
+        <a
+          href="https://sarin.doops.site"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="portfolio-card"
+        >
+          <div class="card-top">
+            <span class="subdomain-badge">sarin.doops.site</span>
+            <span class="arrow-indicator">↗</span>
+          </div>
+          <h3 class="card-title">Digital Portfolio</h3>
+          <p class="card-description">
+            My primary personal homepage. Displays recent code experiments,
+            developer blogs, writing, and platform logs.
+          </p>
+          <div class="portfolio-card-footer">
+            <span class="card-link-text"
+              >Visit subdomain <span class="arrow">→</span></span
+            >
+          </div>
+        </a>
+
+        <!-- Subdomain 2: Chat -->
+        <a
+          href="https://chat.doops.site"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="portfolio-card"
+        >
+          <div class="card-top">
+            <span class="subdomain-badge">chat.doops.site</span>
+            <span class="arrow-indicator">↗</span>
+          </div>
+          <h3 class="card-title">Doops Chat Room</h3>
+          <p class="card-description">
+            An experimental AI chat sandbox interface designed for interactive
+            testing, prompts logs, and quick chats.
+          </p>
+          <div class="portfolio-card-footer">
+            <span class="card-link-text"
+              >Visit subdomain <span class="arrow">→</span></span
+            >
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container footer-container">
+      <p class="copyright">© 2026 Doops Tech. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="/" class="footer-link">Home</a>
+        <a href="mailto:doopstech@gmail.com" class="footer-link">Support</a>
+      </div>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  /* Header styling matching homepage */
+  .main-header {
+    border-bottom: 1px solid var(--border-color);
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4rem;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+
+  .brand-logo-img {
+    height: 24px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .nav-link-btn {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+    padding: 0.35rem 0.5rem;
+  }
+
+  .nav-link-btn:hover {
+    color: var(--text-primary);
+  }
+
+  /* Main Layout */
+  .maker-main {
+    max-width: 800px;
+    padding: 5rem 1.5rem 6rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+    text-align: center;
+  }
+
+  /* Profile Card details */
+  .profile-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .profile-avatar-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color);
+    background-color: #fafafa;
+  }
+
+  .maker-name {
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.25rem;
+  }
+
+  .maker-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .maker-bio {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin-bottom: 2rem;
+  }
+
+  /* Support / Buy Me a Coffee styles */
+  .coffee-btn {
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  .coffee-icon {
+    font-size: 1.15rem;
+  }
+
+  /* Subdomain Hub section */
+  .portfolios-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+  }
+
+  .portfolio-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+  }
+
+  /* Portfolio Cards */
+  .portfolio-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.01),
+      0 8px 24px rgba(0, 0, 0, 0.015);
+    transition:
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .portfolio-card:hover {
+    border-color: var(--border-color-hover);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .subdomain-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .arrow-indicator {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    transition: transform var(--transition-fast);
+  }
+
+  .portfolio-card:hover .arrow-indicator {
+    transform: translate(2px, -2px);
+    color: var(--primary);
+  }
+
+  .card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.65rem;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+
+  .card-description {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .portfolio-card-footer {
+    margin-top: 1.75rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .card-link-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    transition: color var(--transition-fast);
+  }
+
+  .arrow {
+    transition: transform var(--transition-fast);
+  }
+
+  .portfolio-card:hover .arrow {
+    transform: translateX(3px);
+  }
+
+  /* Footer styling */
+  .main-footer {
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+    padding: 2rem 0;
+  }
+
+  .footer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .footer-container {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+
+  .copyright {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .footer-link {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+  }
+
+  .footer-link:hover {
+    color: var(--text-primary);
+  }
+</style>
