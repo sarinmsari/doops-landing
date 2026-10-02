@@ -5,9 +5,22 @@ import Layout from "../layouts/Layout.astro";
 // Products database
 const products = [
   {
+    id: "penqwin-local",
+    type: "desktop",
+    typeName: "Desktop App",
+    badgeClass: "badge-purple",
+    logo: "/products/Penqwin Local.png",
+    title: "Penqwin Desktop",
+    description:
+      "Automatically generates and updates product changelogs from your local git repository. Offline-first, private, and powered by AI. Download the desktop app for free.",
+    actionText: "Visit Website",
+    actionLink: "https://www.penqwin.com/local",
+    docsLink: "https://www.penqwin.com/local",
+  },
+  {
     id: "penqwin-saas",
-    type: "saas",
-    typeName: "SaaS Platform",
+    type: "web",
+    typeName: "Web App",
     badgeClass: "badge-purple",
     logo: "/products/Penqwin.png",
     title: "Penqwin",
@@ -49,8 +62,8 @@ const products = [
   },
   {
     id: "today-saas",
-    type: "saas",
-    typeName: "SaaS Platform",
+    type: "web",
+    typeName: "Web App",
     badgeClass: "badge-purple",
     logo: "/products/Daily Astrology.png",
     title: "Daily Astrology",
@@ -137,11 +150,26 @@ const products = [
       <div class="nav-wrapper">
         <!-- Interactive Filter Controls -->
         <div class="filter-controls">
-          <button class="filter-btn active" data-filter="all" id="filter-btn-all"
-            >All Products</button
+          <button
+            class="filter-btn active"
+            data-filter="all"
+            id="filter-btn-all"
+            >All <span class="hide-on-mobile">Products</span></button
           >
-          <button class="filter-btn" data-filter="extension" id="filter-btn-extension">Extensions</button>
-          <button class="filter-btn" data-filter="saas" id="filter-btn-saas">SaaS</button>
+          <button
+            class="filter-btn"
+            data-filter="extension"
+            id="filter-btn-extension">Extensions</button
+          >
+          <button class="filter-btn" data-filter="web" id="filter-btn-web"
+            >Web <span class="hide-on-mobile">App</span></button
+          >
+          <button
+            class="filter-btn"
+            data-filter="desktop"
+            id="filter-btn-desktop"
+            >Desktop <span class="hide-on-mobile">App</span></button
+          >
         </div>
         <a href="/maker" class="nav-link-btn" id="nav-link-maker">Maker</a>
       </div>
@@ -298,6 +326,16 @@ const products = [
     background-color: #ffffff;
     color: var(--text-primary);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  .hide-on-mobile {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .hide-on-mobile {
+      display: inline;
+    }
   }
 
   /* Hero Section */
